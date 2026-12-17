@@ -2,6 +2,7 @@
 
 SURREAL（一橋大学の学園祭の VR ジェットコースター企画。Bashi.com に統合、ブランド名は維持）のサイト。
 `surreal.bashicom.org` を GitHub Pages + カスタムドメインで配信する。詳細は README.md。
+リポジトリは `bashi-com/surreal-web`（公開）、ブランチは `master`。公開なので push 前に写真のメタデータ除去と秘密情報の混入がないことを確かめる。
 
 - ビルドなしの静的サイト。依存ライブラリを増やさない。
 - `human/` は元素材（数 GB）で git 管理外。サイトに載せる画像・動画は `tools/` のスクリプトで `assets/` に書き出す。
