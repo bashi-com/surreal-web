@@ -226,10 +226,16 @@ a { color: inherit; }
 .feature p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
 
 @media (max-width: 860px) {
-  .about-grid { grid-template-columns: 1fr; }
-  .about-visual { max-width: 460px; }
   .features { grid-template-columns: 1fr; }
 }
+@media (max-width: 640px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { max-width: 460px; }
+}
+/* 画像の後ろの光が画面の右端からはみ出して、iOS で横に揺れるのを防ぐ */
+.about { overflow-x: clip; }
+/* 語の途中で折り返さない */
+.nowrap { white-space: nowrap; }
 
 /* ==========================================================
    02 RIDES
