@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURREAL｜一橋大学の VR ジェットコースター — Bashi.com</title>
+<meta name="description" content="SURREAL は、一橋祭で出展してきた VR ジェットコースター企画です。キャンパスを出発し、密林や海の底、火星を望む宇宙、溶岩の地底へと駆け抜けます。Bashi.com（一橋コンピュータ研究会）のプロジェクトとして活動しています。">
+<link rel="canonical" href="https://surreal.bashicom.org/">
+<meta name="theme-color" content="#05061a">
+
+<!-- OGP / SNS 共有時の表示 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SURREAL — Bashi.com">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://surreal.bashicom.org/">
+<meta property="og:title" content="SURREAL｜一橋大学の VR ジェットコースター">
+<meta property="og:description" content="いつものキャンパスから、ありえない世界へ。一橋祭から生まれた VR ジェットコースター企画。">
+<meta property="og:image" content="https://surreal.bashicom.org/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@HitComputerClub">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- JS が動く環境では、スクロール演出用のクラスを先に付けておく -->
+<script>document.documentElement.classList.add('js');</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- ワードマーク（Bahnschrift SemiBold SemiCondensed をアウトライン化したもの。tools/make_wordmark.py で生成） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wordmark" viewBox="72 -1477 7332 1500"><path fill="currentColor" d="M528.0 15Q409.0 15 317.0 -21.0Q225.0 -57 165.5 -127.5Q106.0 -198 80.0 -300L296.0 -394Q324.0 -302 385.5 -254.0Q447.0 -206 536.0 -206Q638.0 -206 694.0 -250.0Q750.0 -294 750.0 -375V-439Q750.0 -502 715.5 -538.0Q681.0 -574 625.5 -596.0Q570.0 -618 504.0 -637Q437.0 -656 368.0 -681.0Q299.0 -706 242.0 -747.5Q185.0 -789 150.0 -858.5Q115.0 -928 115.0 -1038V-1079Q115.0 -1265 230.0 -1367.0Q345.0 -1469 556.0 -1469Q714.0 -1469 817.5 -1392.0Q921.0 -1315 959.0 -1166L752.0 -1070Q725.0 -1158 672.5 -1203.5Q620.0 -1249 549.0 -1249Q450.0 -1249 396.5 -1207.0Q343.0 -1165 343.0 -1088V-1040Q343.0 -973 380.5 -935.5Q418.0 -898 479.0 -876.0Q540.0 -854 610.0 -832Q675.0 -812 740.0 -787.5Q805.0 -763 858.5 -722.0Q912.0 -681 944.5 -613.5Q977.0 -546 977.0 -440V-376Q977.0 -190 860.0 -87.5Q743.0 15 528.0 15ZM1577.0 15Q1372.0 15 1260.0 -102.0Q1148.0 -219 1148.0 -433V-1454H1377.0V-426Q1377.0 -323 1429.5 -267.0Q1482.0 -211 1577.0 -211Q1674.0 -211 1726.5 -267.0Q1779.0 -323 1779.0 -426V-1454H2008.0V-433Q2008.0 -219 1895.5 -102.0Q1783.0 15 1577.0 15ZM2336.0 -608V-827H2719.0Q2789.0 -827 2829.5 -871.0Q2870.0 -915 2870.0 -990V-1068Q2870.0 -1145 2829.5 -1190.5Q2789.0 -1236 2719.0 -1236H2336.0V-1455H2714.0Q2835.0 -1455 2923.0 -1409.0Q3011.0 -1363 3058.5 -1278.0Q3106.0 -1193 3106.0 -1076V-991Q3106.0 -873 3058.0 -787.0Q3010.0 -701 2922.5 -654.5Q2835.0 -608 2714.0 -608ZM2236.0 0V-1455H2464.0V0ZM2895.0 0 2624.0 -653 2850.0 -699 3157.0 0ZM3466.0 -608V-827H3849.0Q3919.0 -827 3959.5 -871.0Q4000.0 -915 4000.0 -990V-1068Q4000.0 -1145 3959.5 -1190.5Q3919.0 -1236 3849.0 -1236H3466.0V-1455H3844.0Q3965.0 -1455 4053.0 -1409.0Q4141.0 -1363 4188.5 -1278.0Q4236.0 -1193 4236.0 -1076V-991Q4236.0 -873 4188.0 -787.0Q4140.0 -701 4052.5 -654.5Q3965.0 -608 3844.0 -608ZM3366.0 0V-1455H3594.0V0ZM4025.0 0 3754.0 -653 3980.0 -699 4287.0 0ZM4496.0 0V-1454H4725.0V0ZM4598.0 0V-220H5291.0V0ZM4598.0 -612V-832H5211.0V-612ZM4598.0 -1234V-1454H5291.0V-1234ZM5390.0 0 5834.0 -1454H6008.0L6452.0 0H6211.0L5921.0 -1069L5632.0 0ZM5632.0 -274V-491H6221.0V-274ZM6611.0 0V-1454H6840.0V0ZM6718.0 0V-219H7396.0V0Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<!-- ============================================================
+     ヘッダー（スクロールすると背景が付く）
+     ============================================================ -->
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a href="#top" class="header-logo" aria-label="SURREAL トップへ">
+      <svg class="wordmark"><use href="#wordmark"/></svg>
+    </a>
+    <nav class="header-nav" aria-label="ページ内リンク">
+      <a href="#about">About</a>
+      <a href="#rides">Rides</a>
+      <a href="#behind">Behind</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a href="https://bashicom.org/" class="header-org" target="_blank" rel="noopener">
+      <img src="assets/img/bashicom-logo.png" alt="" width="20" height="19">Bashi.com
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       ヒーロー（キャンパス上空を走るコースターのキービジュアル）
+       ============================================================ -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow hero-eyebrow">Hitotsubashi × VR</p>
+      <h1 class="hero-title">
+        <svg class="wordmark" role="img" aria-label="SURREAL"><use href="#wordmark"/></svg>
+      </h1>
+      <p class="hero-tag">VR Roller Coaster</p>
+      <p class="hero-lead">いつものキャンパスから、ありえない世界へ。<br>一橋祭から生まれた VR ジェットコースター。</p>
+      <div class="hero-cta">
+        <a href="#rides" class="btn btn-primary">歴代のライドを見る</a>
+        <a href="#team" class="btn btn-ghost">Bashi.com について</a>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="下へスクロール"><span>Scroll</span></a>
+  </section>
+
+  <!-- ============================================================
+       01 ABOUT: 企画の紹介
+       ============================================================ -->
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <p class="eyebrow" data-reveal><span class="eyebrow-num">01</span>About Us</p>
+        <h2 class="section-title" data-reveal>SURREAL について</h2>
+        <p class="about-copy" data-reveal>SURREAL は、一橋祭で出展してきた VR ジェットコースター企画です。</p>
+        <p class="about-copy" data-reveal>ヘッドセットをかぶると、目の前に一橋のキャンパスが広がります。走り出したコースターは、やがて現実にはありえない景色の中へ飛び込んでいきます。</p>
+      </div>
+      <figure class="about-visual" data-reveal>
+        <img src="assets/img/keyvisual-square.webp" alt="VR ヘッドセットを着けて、星空と滝の広がる幻想的な空間に立つ人物のイラスト" width="1000" height="1000" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="container features">
+      <article class="feature" data-reveal>
+        <span class="feature-num">01</span>
+        <h3 class="feature-title">VR Ride</h3>
+        <p>VR ヘッドセットで見る 360<span class="deg">°</span>の世界では、前も後ろも、見上げた空も、すべてがライドの一部です。</p>
+      </article>
+      <article class="feature" data-reveal>
+        <span class="feature-num">02</span>
+        <h3 class="feature-title">Campus <span class="arrow">→</span> Surreal</h3>
+        <p>一橋のキャンパスを出発点に、密林や海の底、火星を望む宇宙、溶岩の地底などを駆け抜けます。</p>
+      </article>
+      <article class="feature" data-reveal>
+        <span class="feature-num">03</span>
+        <h3 class="feature-title">Made by Students</h3>
+        <p>コースの設計から 3D の世界づくりまで、毎年学生が制作し、ヘッドセットで乗り心地を確かめながら仕上げています。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 RIDES: 年度ごとの作品
+       本編は学園祭で有料展示したものなので、ここには見どころを 2〜3 秒ずつつないだ
+       無音のループだけを載せる。長い映像は載せないこと。
+       ============================================================ -->
+  <section class="section rides" id="rides">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="eyebrow-num">02</span>Rides</p>
+      <h2 class="section-title" data-reveal>歴代のライド</h2>
+      <p class="section-lead" data-reveal>毎年、新しいコースと世界をつくっています。<br class="br-md">ライドの本編は学園祭の会場で展示したものです。ここでは見どころの一部を紹介します。</p>
+    </div>
+
+    <!-- 2026 -->
+    <article class="ride container" id="ride-2026">
+      <div class="ride-media" data-reveal>
+        <div class="media-frame">
+          <video class="ride-video" data-inview-video muted loop playsinline preload="metadata"
+                 poster="assets/img/poster-2026.jpg" aria-label="SURREAL 2026 の見どころ。キャンパス、密林、海の底、火星、クレーター、溶岩の地底のシーンが続く">
+            <source src="assets/video/clip-2026.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="media-toggle" data-video-toggle aria-label="一時停止"></button>
+          <span class="media-label">2026 · Highlights</span>
+        </div>
+      </div>
+      <div class="ride-body" data-reveal>
+        <p class="ride-year">2026</p>
+        <h3 class="ride-title">キャンパスから、地底まで。</h3>
+        <p class="ride-copy">キャンパスを抜けたコースターは、密林、時計台が沈む海の底、火星を望む宇宙、そして溶岩の流れる地底へと進みます。ひとつのライドで、5 つの世界を駆け抜けます。</p>
+        <ol class="route" aria-label="コース">
+          <li>Campus</li><li>Jungle</li><li>Deep Sea</li><li>Mars</li><li>Magma</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- 2025（360° 映像の正面を平面に変換） -->
+    <article class="ride ride--reverse container" id="ride-2025">
+      <div class="ride-media" data-reveal>
+        <div class="media-frame">
+          <video class="ride-video" data-inview-video muted loop playsinline preload="metadata"
+                 poster="assets/img/poster-2025.jpg" aria-label="SURREAL 2025 の見どころ。キャンパス、異世界への入り口、火山、湖、溶岩、緑のアーチのシーンが続く">
+            <source src="assets/video/clip-2025.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="media-toggle" data-video-toggle aria-label="一時停止"></button>
+          <span class="media-label">2025 · Highlights</span>
+        </div>
+      </div>
+      <div class="ride-body" data-reveal>
+        <p class="ride-year">2025</p>
+        <h3 class="ride-title">火山の島をめぐる、360<span class="deg">°</span>の旅。</h3>
+        <p class="ride-copy">キャンパスを出発したコースターは、噴煙を上げる火山のある島へ向かいます。湖や岩山、緑の大地を抜けて、ふたたびキャンパスへ帰ってきます。</p>
+        <ol class="route" aria-label="コース">
+          <li>Campus</li><li>Volcano Island</li><li>Campus</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- 2024 -->
+    <article class="ride container" id="ride-2024">
+      <div class="ride-media" data-reveal>
+        <div class="media-frame">
+          <video class="ride-video" data-inview-video muted loop playsinline preload="metadata"
+                 poster="assets/img/poster-2024.jpg" aria-label="SURREAL 2024 のワンシーン。時計台のあるキャンパスの上をコースターが走る">
+            <source src="assets/video/clip-2024.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="media-toggle" data-video-toggle aria-label="一時停止"></button>
+          <span class="media-label">2024 · Campus</span>
+        </div>
+      </div>
+      <div class="ride-body" data-reveal>
+        <p class="ride-year">2024</p>
+        <h3 class="ride-title">キャンパスを、空から。</h3>
+        <p class="ride-copy">一橋のキャンパスを 3D で再現し、建物や木々のあいだを縫うようにコースターを走らせました。見慣れた景色を、普段とは違う高さから眺めるコースです。</p>
+        <ol class="route" aria-label="コース">
+          <li>Campus Tour</li>
+        </ol>
+        <p class="ride-note">※ VR 視聴用の映像ではなくプロジェクターで投影した映像です。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================
+       03 BEHIND THE RIDE: 会場と制作の風景（人物が特定できないよう強くぼかした写真）
+       ============================================================ -->
+  <section class="section behind" id="behind">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="eyebrow-num">03</span>Behind the Ride</p>
+      <h2 class="section-title" data-reveal>会場と制作の風景</h2>
+    </div>
+
+    <div class="container gallery">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/img/photo-venue.webp" alt="学園祭の会場の様子。教室に並んだ席で、来場者がヘッドセットをかぶっている（ぼかし加工済み）" width="1600" height="1200" loading="lazy">
+        <figcaption><span class="photo-tag">Venue · 2026</span>会場は大学の教室。席に座ってヘッドセットをかぶれば、出発です。</figcaption>
+      </figure>
+      <figure class="photo" data-reveal>
+        <img src="assets/img/photo-making-1.webp" alt="制作の様子。PC の画面でコースターの映像を編集している（ぼかし加工済み）" width="900" height="1200" loading="lazy">
+        <figcaption><span class="photo-tag">Making</span>レールの形や見せ場の演出を、画面上で組み上げていきます。</figcaption>
+      </figure>
+      <figure class="photo" data-reveal>
+        <img src="assets/img/photo-making-2.webp" alt="制作の様子。PC の画面でコースのレールを編集している（ぼかし加工済み）" width="900" height="1200" loading="lazy">
+        <figcaption><span class="photo-tag">Making</span>ヘッドセットをかぶって実際に体験し、調整を繰り返します。</figcaption>
+      </figure>
+    </div>
+    <p class="container gallery-note" data-reveal>※ 写真は、写っている人が特定できないよう加工しています。</p>
+  </section>
+
+  <!-- ============================================================
+       04 GALLERY: 各年の映像の見せ場のフレーム（tools/make_gallery.sh で書き出す）
+       ============================================================ -->
+  <section class="section gallery-sec" id="gallery">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="eyebrow-num">04</span>Gallery</p>
+      <h2 class="section-title" data-reveal>ギャラリー</h2>
+      <div class="gallery-year" data-reveal>
+        <h3 class="gallery-year-label">2026<span>8 shots</span></h3>
+        <ul class="shots">
+          <li><a href="assets/img/gallery/2026-01.webp" class="shot" data-lightbox data-caption="2026 — 時計台のすぐ脇をすり抜ける">
+            <img src="assets/img/gallery/2026-01-s.webp" alt="SURREAL 2026：時計台のすぐ脇をすり抜ける" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2026-02.webp" class="shot" data-lightbox data-caption="2026 — キャンパスを見下ろす">
+            <img src="assets/img/gallery/2026-02-s.webp" alt="SURREAL 2026：キャンパスを見下ろす" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2026-03.webp" class="shot" data-lightbox data-caption="2026 — 密林に呑まれたキャンパス">
+            <img src="assets/img/gallery/2026-03-s.webp" alt="SURREAL 2026：密林に呑まれたキャンパス" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2026-04.webp" class="shot" data-lightbox data-caption="2026 — 霧にかすむ岩峰と水辺のキャンパス">
+            <img src="assets/img/gallery/2026-04-s.webp" alt="SURREAL 2026：霧にかすむ岩峰と水辺のキャンパス" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2026-05.webp" class="shot" data-lightbox data-caption="2026 — 海に沈んだ時計台とクジラ">
+            <img src="assets/img/gallery/2026-05-s.webp" alt="SURREAL 2026：海に沈んだ時計台とクジラ" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2026-06.webp" class="shot" data-lightbox data-caption="2026 — 地平線に浮かぶ火星">
+            <img src="assets/img/gallery/2026-06-s.webp" alt="SURREAL 2026：地平線に浮かぶ火星" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2026-07.webp" class="shot" data-lightbox data-caption="2026 — 地底へ続くクレーター">
+            <img src="assets/img/gallery/2026-07-s.webp" alt="SURREAL 2026：地底へ続くクレーター" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2026-08.webp" class="shot" data-lightbox data-caption="2026 — 地底を舞う竜">
+            <img src="assets/img/gallery/2026-08-s.webp" alt="SURREAL 2026：地底を舞う竜" width="640" height="360" loading="lazy">
+          </a></li>
+        </ul>
+      </div>
+      <div class="gallery-year" data-reveal>
+        <h3 class="gallery-year-label">2025<span>7 shots</span></h3>
+        <ul class="shots">
+          <li><a href="assets/img/gallery/2025-01.webp" class="shot" data-lightbox data-caption="2025 — 時計台へ向かって走り出す">
+            <img src="assets/img/gallery/2025-01-s.webp" alt="SURREAL 2025：時計台へ向かって走り出す" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2025-02.webp" class="shot" data-lightbox data-caption="2025 — 異世界への入り口">
+            <img src="assets/img/gallery/2025-02-s.webp" alt="SURREAL 2025：異世界への入り口" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2025-03.webp" class="shot" data-lightbox data-caption="2025 — 噴煙を上げる火山">
+            <img src="assets/img/gallery/2025-03-s.webp" alt="SURREAL 2025：噴煙を上げる火山" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2025-04.webp" class="shot" data-lightbox data-caption="2025 — 島の湖を見下ろす">
+            <img src="assets/img/gallery/2025-04-s.webp" alt="SURREAL 2025：島の湖を見下ろす" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2025-05.webp" class="shot" data-lightbox data-caption="2025 — 岩山の間を流れる溶岩">
+            <img src="assets/img/gallery/2025-05-s.webp" alt="SURREAL 2025：岩山の間を流れる溶岩" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2025-06.webp" class="shot" data-lightbox data-caption="2025 — 霧の向こうに浮かぶ飛行船">
+            <img src="assets/img/gallery/2025-06-s.webp" alt="SURREAL 2025：霧の向こうに浮かぶ飛行船" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2025-07.webp" class="shot" data-lightbox data-caption="2025 — 緑のアーチをくぐる">
+            <img src="assets/img/gallery/2025-07-s.webp" alt="SURREAL 2025：緑のアーチをくぐる" width="640" height="360" loading="lazy">
+          </a></li>
+        </ul>
+      </div>
+      <div class="gallery-year" data-reveal>
+        <h3 class="gallery-year-label">2024<span>4 shots</span></h3>
+        <ul class="shots">
+          <li><a href="assets/img/gallery/2024-01.webp" class="shot" data-lightbox data-caption="2024 — 時計台を望む">
+            <img src="assets/img/gallery/2024-01-s.webp" alt="SURREAL 2024：時計台を望む" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2024-02.webp" class="shot" data-lightbox data-caption="2024 — 建物の前をうねるレール">
+            <img src="assets/img/gallery/2024-02-s.webp" alt="SURREAL 2024：建物の前をうねるレール" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2024-03.webp" class="shot" data-lightbox data-caption="2024 — 講堂を囲むように走るレール">
+            <img src="assets/img/gallery/2024-03-s.webp" alt="SURREAL 2024：講堂を囲むように走るレール" width="640" height="360" loading="lazy">
+          </a></li>
+          <li><a href="assets/img/gallery/2024-04.webp" class="shot" data-lightbox data-caption="2024 — キャンパスを見下ろす">
+            <img src="assets/img/gallery/2024-04-s.webp" alt="SURREAL 2024：キャンパスを見下ろす" width="640" height="360" loading="lazy">
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 拡大表示（JS で開く。JS がなければ画像へのリンクとして動く） -->
+  <dialog class="lightbox" data-lightbox-dialog aria-label="画像の拡大表示">
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" alt="" data-lightbox-img>
+      <figcaption class="lightbox-caption" data-lightbox-caption></figcaption>
+    </figure>
+    <button type="button" class="lightbox-btn lightbox-close" data-lightbox-close aria-label="閉じる"></button>
+    <button type="button" class="lightbox-btn lightbox-prev" data-lightbox-prev aria-label="前の画像"></button>
+    <button type="button" class="lightbox-btn lightbox-next" data-lightbox-next aria-label="次の画像"></button>
+  </dialog>
+
+  <!-- ============================================================
+       05 TEAM: Bashi.com への統合（ネオンのキービジュアルを背景に）
+       ============================================================ -->
+  <section class="section team" id="team">
+    <div class="team-bg" aria-hidden="true"></div>
+    <div class="container team-card" data-reveal>
+      <div class="team-logo">
+        <img src="assets/img/bashicom-logo.png" alt="Bashi.com のロゴ" width="80" height="74">
+      </div>
+      <div class="team-body">
+        <p class="eyebrow"><span class="eyebrow-num">05</span>Team</p>
+        <h2 class="section-title">SURREAL は Bashi.com の<br class="br-md">プロジェクトです</h2>
+        <p class="team-copy">一橋大学公認の IT サークル <strong>Bashi.com（一橋コンピュータ研究会）</strong>の<br>一橋祭プロジェクトとして活動を続けていきます。3DCG や VR、映像づくりに興味のある人は、ぜひ Bashi.com へ。</p>
+        <div class="team-links">
+          <a href="https://bashicom.org/" class="btn btn-primary" target="_blank" rel="noopener">Bashi.com 公式サイト</a>
+          <a href="https://x.com/HitComputerClub" class="btn btn-ghost" target="_blank" rel="noopener">X</a>
+          <a href="https://www.instagram.com/bashicom_hit_u/" class="btn btn-ghost" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     フッター
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="wordmark"><use href="#wordmark"/></svg>
+      <p>A VR roller coaster project by <a href="https://bashicom.org/" target="_blank" rel="noopener">Bashi.com</a> — 一橋コンピュータ研究会</p>
+    </div>
+    <p class="footer-copy">© 2026 Bashi.com</p>
+  </div>
+</footer>
+
+</body>
+</html>

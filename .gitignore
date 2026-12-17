@@ -1,0 +1,5 @@
+# 元素材（大容量の動画・pptx）は追跡しない
+human/
+
+.DS_Store
+__pycache__/
